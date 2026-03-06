@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bridge-protocol"
+version = "0.1.0"
+description = "Distributed Hybrid Inference via Hierarchical Semantic Decomposition"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "openai>=1.30.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+benchmarks = [
+    "datasets>=2.19.0",
+    "huggingface-hub>=0.23.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",        # for FastAPI TestClient
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+bridge-server = "bridge.server:main"
+bridge-bench  = "benchmarks.run_benchmarks:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bridge", "benchmarks"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
